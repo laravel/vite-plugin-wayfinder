@@ -19,8 +19,6 @@ export interface WayfinderOptions {
     command?: string;
 }
 
-let context: PluginContext;
-
 export const wayfinder = ({
     patterns = ["routes/**/*.php", "app/**/Http/**/*.php"],
     actions = true,
@@ -58,6 +56,7 @@ export const wayfinder = ({
         args.push(`--path="${path}"`);
     }
 
+    let context: PluginContext;
     let serving = false;
 
     const generate = async () => {
