@@ -8,16 +8,16 @@ All notable changes to this project will be documented in this file.
 
 ### What's Changed
 
-* Bump stefanzweifel/git-auto-commit-action from 7.2.0 to 7.2.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/35
-* Bump vite from 6.4.3 to 6.4.4 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/36
-* Quote the path option when running wayfinder:generate by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/37
-* Bump pnpm/action-setup from 6.1.0 to 6.1.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/38
-* Bump vite from 6.4.4 to 6.4.5 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/40
-* Bump minimatch from 10.2.5 to 11.0.1 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/39
-* Bump minimatch from 11.0.8 to 11.0.10 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/42
-* Bump actions/setup-node from 7.1.0 to 7.2.0 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/43
-* Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/44
-* Add license file by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/45
+- Bump stefanzweifel/git-auto-commit-action from 7.2.0 to 7.2.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/35
+- Bump vite from 6.4.3 to 6.4.4 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/36
+- Quote the path option when running wayfinder:generate by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/37
+- Bump pnpm/action-setup from 6.1.0 to 6.1.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/38
+- Bump vite from 6.4.4 to 6.4.5 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/40
+- Bump minimatch from 10.2.5 to 11.0.1 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/39
+- Bump minimatch from 11.0.8 to 11.0.10 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/42
+- Bump actions/setup-node from 7.1.0 to 7.2.0 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/43
+- Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/44
+- Add license file by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/45
 
 **Full Changelog**: https://github.com/laravel/vite-plugin-wayfinder/compare/v0.1.11...v0.1.12
 
