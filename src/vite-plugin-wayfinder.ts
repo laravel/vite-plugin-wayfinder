@@ -62,9 +62,19 @@ export const wayfinder = ({
 
     const generate = async () => {
         try {
-            await execAsync(`${command} ${args.join(" ")}`);
+            // PHP deprecation warnings can exceed Node's 1 MB default, which kills the command.
+            await execAsync(`${command} ${args.join(" ")}`, {
+                maxBuffer: Infinity,
+            });
         } catch (error) {
-            context.error("Error generating types: " + error);
+            // Node leaves stdout out of the error message, but Artisan can report failures there.
+            const { stdout } = error as { stdout?: string };
+
+            context.error(
+                ["Error generating types: " + error, stdout?.trim()]
+                    .filter(Boolean)
+                    .join("\n"),
+            );
         }
 
         context.info(`Types generated for ${generating.join(", ")}`);
