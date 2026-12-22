@@ -3,7 +3,7 @@ import { minimatch } from "minimatch";
 import osPath from "path";
 import { PluginContext } from "rollup";
 import { promisify } from "util";
-import { HmrContext, Plugin } from "vite";
+import { BuildOptions, HmrContext, Plugin } from "vite";
 
 const execAsync = promisify(exec);
 
@@ -57,6 +57,13 @@ export const wayfinder = ({
     if (path) {
         args.push(`--path="${path}"`);
     }
+
+    const outputPath = (path ?? "resources/js").replaceAll("\\", "/");
+    const generatedDirectories = [
+        ...(actions ? ["actions"] : []),
+        ...(routes ? ["routes"] : []),
+        "wayfinder",
+    ];
 
     let serving = false;
 
@@ -120,6 +127,38 @@ export const wayfinder = ({
     return {
         name: "@laravel/vite-plugin-wayfinder",
         enforce: "pre",
+        config({ build }) {
+            // Setting `build.watch` turns watch mode on, so leave it alone for one-off builds.
+            if (!build?.watch) {
+                return;
+            }
+
+            // Vite 8 renames `rollupOptions`, but still accepts the old name.
+            const { rolldownOptions } = build as Pick<
+                BuildOptions,
+                "rollupOptions"
+            > & { rolldownOptions?: BuildOptions["rollupOptions"] };
+
+            const bundlerWatch = (rolldownOptions ?? build.rollupOptions)
+                ?.watch;
+
+            // `build.watch.exclude` replaces the bundler's own list, so carry that over.
+            const existing = (bundlerWatch && bundlerWatch.exclude) || [];
+
+            return {
+                build: {
+                    watch: {
+                        // Every build rewrites these files, so watching them would trigger another build.
+                        exclude: [
+                            ...[existing].flat(),
+                            ...generatedDirectories.map((directory) =>
+                                osPath.posix.join(outputPath, directory, "**"),
+                            ),
+                        ],
+                    },
+                },
+            };
+        },
         configResolved(config) {
             serving = config.command === "serve";
         },
