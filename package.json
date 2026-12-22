@@ -17,7 +17,9 @@
         "prepublish": "pnpm run build",
         "dev": "unbuild --stub",
         "build": "unbuild",
-        "format": "prettier --write ."
+        "format": "prettier --write .",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit"
     },
     "main": "dist/index.cjs",
     "module": "dist/index.mjs",
@@ -39,7 +41,9 @@
         "minimatch": "^11.0.1",
         "prettier": "^3.8.3",
         "rollup": "^4.60.3",
+        "typescript": "^5.9.3",
         "unbuild": "^3.6.1",
-        "vite": "^6.4.3"
+        "vite": "^6.4.3",
+        "vitest": "^5.1.2"
     }
 }
