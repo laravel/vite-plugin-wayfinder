@@ -2,7 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased](https://github.com/laravel/vite-plugin-wayfinder/compare/v0.1.14...main)
+## [Unreleased](https://github.com/laravel/vite-plugin-wayfinder/compare/v0.1.15...main)
+
+## [v0.1.15](https://github.com/laravel/vite-plugin-wayfinder/compare/v0.1.14...v0.1.15) - 2026-12-22
+
+### What's Changed
+
+* Add tests and make Dependabot wait for them by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/51
+
+**Full Changelog**: https://github.com/laravel/vite-plugin-wayfinder/compare/v0.1.14...v0.1.15
 
 ## [v0.1.14](https://github.com/laravel/vite-plugin-wayfinder/compare/v0.1.13...v0.1.14) - 2026-12-22
 
