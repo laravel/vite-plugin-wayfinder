@@ -8,9 +8,9 @@ All notable changes to this project will be documented in this file.
 
 ### What's Changed
 
-* Bump vite from 6.4.5 to 6.4.6 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/46
-* Show Artisan errors and lift the output limit by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/47
-* Stop the rebuild loop in vite build --watch by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/48
+- Bump vite from 6.4.5 to 6.4.6 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/46
+- Show Artisan errors and lift the output limit by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/47
+- Stop the rebuild loop in vite build --watch by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/48
 
 **Full Changelog**: https://github.com/laravel/vite-plugin-wayfinder/compare/v0.1.12...v0.1.13
 
