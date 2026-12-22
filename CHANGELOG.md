@@ -8,8 +8,8 @@ All notable changes to this project will be documented in this file.
 
 ### What's Changed
 
-* Fix pnpm audit failures by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/50
-* Bump postcss-selector-parser from 7.1.6 to 7.2.1 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/49
+- Fix pnpm audit failures by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/50
+- Bump postcss-selector-parser from 7.1.6 to 7.2.1 by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/vite-plugin-wayfinder/pull/49
 
 **Full Changelog**: https://github.com/laravel/vite-plugin-wayfinder/compare/v0.1.13...v0.1.14
 
