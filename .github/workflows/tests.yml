@@ -1,0 +1,82 @@
+name: tests
+
+on:
+    push:
+        branches:
+            - main
+            - "*.x"
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    tests:
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: 10
+
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, windows-latest]
+                vite: [5, 6, 7, 8]
+
+        name: Vite ${{ matrix.vite }} - ${{ matrix.os }}
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Install pnpm
+              uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+              with:
+                  version: 11.1.1
+
+            - name: Setup Node.js
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Check types
+              run: pnpm run typecheck
+
+            - name: Build
+              run: pnpm run build
+
+            - name: Install Vite ${{ matrix.vite }}
+              run: pnpm add --save-dev vite-under-test@npm:vite@${{ matrix.vite }}
+
+            - name: Run tests
+              run: pnpm run test
+              env:
+                  VITE_PACKAGE: vite-under-test
+
+    # Lives here rather than in its own workflow so `needs` can hold the merge until the tests pass.
+    dependabot-auto-merge:
+        needs: tests
+        if: ${{ github.event_name == 'pull_request' && github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+
+        permissions:
+            contents: write
+            pull-requests: write
+
+        steps:
+            - name: Dependabot metadata
+              id: metadata
+              uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+            # Dependabot leaves the update type blank when it can't compare versions, so a blank needs a human.
+            - name: Squash-merge patch & minor GitHub Actions updates
+              if: ${{ steps.metadata.outputs.package-ecosystem == 'github_actions' && contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.metadata.outputs.update-type) && !contains(fromJSON(steps.metadata.outputs.updated-dependencies-json).*.updateType, '') }}
+              run: gh pr merge --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
+              env:
+                  PR_URL: ${{ github.event.pull_request.html_url }}
+                  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
