@@ -8,7 +8,7 @@ All notable changes to this project will be documented in this file.
 
 ### What's Changed
 
-* Add tests and make Dependabot wait for them by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/51
+- Add tests and make Dependabot wait for them by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/vite-plugin-wayfinder/pull/51
 
 **Full Changelog**: https://github.com/laravel/vite-plugin-wayfinder/compare/v0.1.14...v0.1.15
 
